@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP3X Intelligent AI Ecosystem — Enterprise Showcase</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-hex">⬡</span>
+      <span class="logo-text">AP3X</span>
+      <span class="logo-sub">INTELLIGENCE</span>
+    </div>
+    <div class="nav-links">
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#demos">Live Demos</a>
+      <a href="#ai-systems">AI Systems</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#enterprise">Enterprise</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn-outline-sm" onclick="openModal('controlOS')">Control OS</button>
+      <button class="btn-primary-sm" onclick="openModal('fleetOS')">Fleet OS</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="networkCanvas"></canvas>
+    <div class="hero-grid"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-scanline"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      ENTERPRISE AI OPERATIONAL PLATFORM — LIVE
+    </div>
+
+    <h1 class="hero-title">
+      Next-Generation<br/>
+      <span class="title-gradient">AI Operational</span><br/>
+      Intelligence Ecosystem
+    </h1>
+
+    <p class="hero-sub">
+      AP3X combines AI-powered command infrastructure, fleet intelligence systems,
+      operational analytics, and mobile workforce orchestration into a
+      scalable enterprise ecosystem.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num" data-count="3">0</span>
+        <span class="stat-label">Core Platforms</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-num" data-count="14">0</span>
+        <span class="stat-label">AI Modules</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-num" data-count="47">0</span>
+        <span class="stat-label">Services</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-num" data-count="99">0</span><span class="stat-pct">%</span>
+        <span class="stat-label">Uptime SLA</span>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <button class="cta-primary" onclick="openModal('controlOS')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+        Launch Control OS Demo
+      </button>
+      <button class="cta-secondary" onclick="openModal('fleetOS')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Launch Fleet OS Demo
+      </button>
+      <button class="cta-ghost" onclick="openModal('driverPWA')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1"/></svg>
+        Open Driver PWA Demo
+      </button>
+      <button class="cta-ghost" onclick="scrollToSection('ai-systems')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 3.5-2.5 6-5 8l-2 3-2-3c-2.5-2-5-4.5-5-8a7 7 0 017-7z"/><circle cx="12" cy="9" r="2"/></svg>
+        Explore AI Systems
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-hud">
+    <div class="hud-card hud-card-1">
+      <div class="hud-label">ACTIVE FLEETS</div>
+      <div class="hud-value" id="hudFleets">12</div>
+      <div class="hud-bar"><div class="hud-bar-fill" style="width:78%"></div></div>
+    </div>
+    <div class="hud-card hud-card-2">
+      <div class="hud-label">AI DECISIONS/MIN</div>
+      <div class="hud-value" id="hudDecisions">247</div>
+      <div class="hud-pulse"></div>
+    </div>
+    <div class="hud-card hud-card-3">
+      <div class="hud-label">TELEMETRY STREAM</div>
+      <div class="hud-value hud-mono">ACTIVE</div>
+      <div class="hud-dot-row">
+        <span class="hud-dot green"></span>
+        <span class="hud-dot green"></span>
+        <span class="hud-dot green"></span>
+        <span class="hud-dot amber"></span>
+        <span class="hud-dot green"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>SCROLL TO EXPLORE</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ ECOSYSTEM -->
+<section class="ecosystem" id="ecosystem">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">THREE-LAYER HIERARCHY</div>
+      <h2>The AP3X Ecosystem</h2>
+      <p>A vertically integrated AI operational intelligence platform built for enterprise-scale deployment.</p>
+    </div>
+
+    <div class="ecosystem-diagram">
+      <!-- Layer 1 -->
+      <div class="layer layer-1" onclick="openModal('controlOS')">
+        <div class="layer-badge">LAYER 1 — MASTER</div>
+        <div class="layer-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+        </div>
+        <h3>AP3X Intelligent<br/>AI Control OS</h3>
+        <p>Master command system and AI governance layer. Orchestrates all downstream platforms with real-time telemetry aggregation across federated fleet deployments.</p>
+        <div class="layer-features">
+          <span>AI Governance</span>
+          <span>Multi-Fleet Orchestration</span>
+          <span>Federation Engine</span>
+          <span>Deployment Management</span>
+          <span>Audit Systems</span>
+          <span>Analytics Hub</span>
+        </div>
+        <div class="layer-stack">Next.js · TypeScript · Zustand · Supabase</div>
+        <div class="layer-cta">Explore Control OS →</div>
+        <div class="layer-connection down"></div>
+      </div>
+
+      <!-- Connector -->
+      <div class="layer-connector">
+        <div class="connector-line"></div>
+        <div class="connector-nodes">
+          <div class="c-node">REALTIME SYNC</div>
+          <div class="c-node">TELEMETRY PIPELINE</div>
+          <div class="c-node">FEDERATION PAIRING</div>
+        </div>
+        <div class="connector-line"></div>
+      </div>
+
+      <!-- Layer 2 -->
+      <div class="layer layer-2" onclick="openModal('fleetOS')">
+        <div class="layer-badge">LAYER 2 — OPERATIONS</div>
+        <div class="layer-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>AP3X Intelligent<br/>AI Fleet Control OS</h3>
+        <p>Full fleet management and operational monitoring platform. AI-assisted dispatch, live telemetry, route intelligence, safety engine, and incident management.</p>
+        <div class="layer-features">
+          <span>AI Dispatch Engine</span>
+          <span>Live Fleet Map</span>
+          <span>Safety Engine</span>
+          <span>Route Intelligence</span>
+          <span>Incident Management</span>
+          <span>Compliance Engine</span>
+        </div>
+        <div class="layer-stack">React · Vite · Supabase · OSRM · GraphHopper</div>
+        <div class="layer-cta">Explore Fleet OS →</div>
+        <div class="layer-connection down"></div>
+      </div>
+
+      <!-- Connector -->
+      <div class="layer-connector">
+        <div class="connector-line"></div>
+        <div class="connector-nodes">
+          <div class="c-node">DRIVER SYNC</div>
+          <div class="c-node">GPS TELEMETRY</div>
+          <div class="c-node">JOB DISPATCH</div>
+        </div>
+        <div class="connector-line"></div>
+      </div>
+
+      <!-- Layer 3 -->
+      <div class="layer layer-3" onclick="openModal('driverPWA')">
+        <div class="layer-badge">LAYER 3 — MOBILE</div>
+        <div class="layer-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1"/></svg>
+        </div>
+        <h3>AP3X<br/>Driver PWA</h3>
+        <p>Full mobile workforce orchestration. OSM/OSRM live navigation, fatigue detection, EU compliance enforcement, Apex Sentinel AI safety coaching, and two-way fleet communications.</p>
+        <div class="layer-features">
+          <span>Live Navigation</span>
+          <span>Fatigue Detection</span>
+          <span>Apex Sentinel AI</span>
+          <span>EU Hours Compliance</span>
+          <span>Fleet Chat</span>
+          <span>Incident Reporting</span>
+        </div>
+        <div class="layer-stack">React PWA · Leaflet · OSRM · BroadcastChannel</div>
+        <div class="layer-cta">Explore Driver PWA →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ LIVE DEMOS -->
+<section class="demos" id="demos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">INTERACTIVE DEMO CENTER</div>
+      <h2>Live System Demonstrations</h2>
+      <p>Click any platform to launch its full interactive simulation.</p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- Control OS Demo Card -->
+      <div class="demo-card demo-card-control" onclick="openModal('controlOS')">
+        <div class="demo-card-header">
+          <div class="demo-live-badge"><span class="live-dot"></span>LIVE SIM</div>
+          <div class="demo-platform">AP3X Control OS</div>
+        </div>
+        <div class="demo-screen">
+          <div class="mock-screen control-screen">
+            <div class="ms-topbar">
+              <span class="ms-logo">⬡ AP3X CONTROL OS</span>
+              <div class="ms-statusrow">
+                <span class="ms-dot green"></span>
+                <span class="ms-dot green"></span>
+                <span class="ms-dot amber"></span>
+                <span class="ms-status">ALL SYSTEMS NOMINAL</span>
+              </div>
+            </div>
+            <div class="ms-body">
+              <div class="ms-sidebar">
+                <div class="ms-nav-item active">⬡ Dashboard</div>
+                <div class="ms-nav-item">🛰 Fleet Nodes</div>
+                <div class="ms-nav-item">🧠 AI Center</div>
+                <div class="ms-nav-item">📡 Telemetry</div>
+                <div class="ms-nav-item">🏢 Tenants</div>
+                <div class="ms-nav-item">⚖️ Governance</div>
+                <div class="ms-nav-item">🚀 Deployment</div>
+                <div class="ms-nav-item">🔒 Audit</div>
+              </div>
+              <div class="ms-main">
+                <div class="ms-metric-row">
+                  <div class="ms-metric"><div class="ms-m-val">12</div><div class="ms-m-label">Fleet Nodes</div></div>
+                  <div class="ms-metric"><div class="ms-m-val green">247</div><div class="ms-m-label">AI Ops/Min</div></div>
+                  <div class="ms-metric"><div class="ms-m-val">98.4%</div><div class="ms-m-label">Uptime</div></div>
+                  <div class="ms-metric"><div class="ms-m-val amber">3</div><div class="ms-m-label">Alerts</div></div>
+                </div>
+                <div class="ms-chart-area">
+                  <div class="ms-chart-label">TELEMETRY FEED</div>
+                  <div class="ms-telemetry-stream" id="controlStream"></div>
+                </div>
+                <div class="ms-fleet-nodes">
+                  <div class="ms-node online">London Fleet ●</div>
+                  <div class="ms-node online">Manchester ●</div>
+                  <div class="ms-node degraded">Birmingham ◐</div>
+                  <div class="ms-node online">Leeds ●</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-card-footer">
+          <span>Master command &amp; AI governance</span>
+          <span class="demo-launch">Launch Full Demo →</span>
+        </div>
+      </div>
+
+      <!-- Fleet OS Demo Card -->
+      <div class="demo-card demo-card-fleet" onclick="openModal('fleetOS')">
+        <div class="demo-card-header">
+          <div class="demo-live-badge"><span class="live-dot"></span>LIVE SIM</div>
+          <div class="demo-platform">AP3X Fleet Control OS</div>
+        </div>
+        <div class="demo-screen">
+          <div class="mock-screen fleet-screen">
+            <div class="ms-topbar">
+              <span class="ms-logo">🚛 FLEET CONTROL OS</span>
+              <div class="ms-statusrow">
+                <span class="ms-dot green"></span>
+                <span class="ms-status">8 VEHICLES ACTIVE</span>
+              </div>
+            </div>
+            <div class="fleet-map-sim">
+              <div class="map-grid"></div>
+              <div class="map-vehicle v1 animated" title="VH-001 London → Manchester">🚛</div>
+              <div class="map-vehicle v2 animated" title="VH-002 On Route">🚚</div>
+              <div class="map-vehicle v3" title="VH-003 Idle">🚛</div>
+              <div class="map-vehicle v4 animated" title="VH-004 Dispatch">🚐</div>
+              <div class="map-route r1"></div>
+              <div class="map-route r2"></div>
+              <div class="ai-alert-badge">⚡ AI: Route optimized</div>
+              <div class="dispatch-panel-mini">
+                <div class="dp-title">DISPATCH INTEL</div>
+                <div class="dp-job">JOB-0041 <span class="dp-score">Score: 94</span></div>
+                <div class="dp-driver">→ James W. (ETA 14:32)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-card-footer">
+          <span>Live fleet tracking &amp; AI dispatch</span>
+          <span class="demo-launch">Launch Full Demo →</span>
+        </div>
+      </div>
+
+      <!-- Driver PWA Demo Card -->
+      <div class="demo-card demo-card-driver" onclick="openModal('driverPWA')">
+        <div class="demo-card-header">
+          <div class="demo-live-badge"><span class="live-dot"></span>LIVE SIM</div>
+          <div class="demo-platform">AP3X Driver PWA</div>
+        </div>
+        <div class="demo-screen">
+          <div class="mock-screen driver-screen">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-content">
+                <div class="pwa-header">
+                  <span class="pwa-logo">⬡ AP3X DRIVER</span>
+                  <div class="pwa-status"><span class="live-dot small"></span>SYNCED</div>
+                </div>
+                <div class="pwa-nav-sim">
+                  <div class="pwa-map">
+                    <div class="pwa-route-line"></div>
+                    <div class="pwa-car">📍</div>
+                    <div class="pwa-dest">🏁</div>
+                  </div>
+                  <div class="pwa-instruction">
+                    <div class="pwa-direction">↑ Continue on M1</div>
+                    <div class="pwa-distance">2.4 km</div>
+                  </div>
+                </div>
+                <div class="pwa-metrics">
+                  <div class="pwa-metric"><div class="pwa-m-val">68</div><div class="pwa-m-label">mph</div></div>
+                  <div class="pwa-metric"><div class="pwa-m-val green">✓</div><div class="pwa-m-label">Safe</div></div>
+                  <div class="pwa-metric"><div class="pwa-m-val">2:14</div><div class="pwa-m-label">Drive</div></div>
+                </div>
+                <div class="pwa-sentinel">
+                  <span class="sentinel-icon">🛡</span>
+                  <span class="sentinel-msg">Apex Sentinel: All clear</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-card-footer">
+          <span>Mobile navigation &amp; safety AI</span>
+          <span class="demo-launch">Launch Full Demo →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ AI SYSTEMS -->
+<section class="ai-systems" id="ai-systems">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">INTELLIGENCE LAYER</div>
+      <h2>AI Systems Architecture</h2>
+      <p>Five specialized AI modules orchestrated by a master decision layer — all running without external dependencies.</p>
+    </div>
+
+    <div class="ai-orchestrator">
+      <div class="ai-master">
+        <div class="ai-master-glow"></div>
+        <div class="ai-master-icon">🧠</div>
+        <div class="ai-master-label">AI ORCHESTRATOR</div>
+        <div class="ai-master-sub">Master Decision Layer</div>
+        <div class="ai-master-flow">
+          orchestrateRoute() → GH Adapter → Scoring →<br/>
+          Safety → Compliance → Prediction → Efficiency
+        </div>
+      </div>
+      <div class="ai-modules-grid">
+        <div class="ai-module" data-module="sentinel">
+          <div class="aim-icon">🛡</div>
+          <div class="aim-name">Apex Sentinel</div>
+          <div class="aim-role">Safety AI</div>
+          <div class="aim-desc">Real-time driver safety coaching. Detects harsh braking, fatigue signals, speed variance, heading jitter, and EU hours violations. Proactive alerts via speech synthesis.</div>
+          <div class="aim-metrics">
+            <span>Fatigue Detection</span>
+            <span>Harsh Events</span>
+            <span>Speed Alerts</span>
+            <span>EU Compliance</span>
+          </div>
+        </div>
+        <div class="ai-module" data-module="routemind">
+          <div class="aim-icon">🗺</div>
+          <div class="aim-name">Apex RouteMind</div>
+          <div class="aim-role">Route Optimisation AI</div>
+          <div class="aim-desc">Scores 1-3 alternative routes via GraphHopper/OSRM. Analyses junctions, gradients, low bridges, HGV restrictions, school zones, and time-of-day risk profiles.</div>
+          <div class="aim-metrics">
+            <span>Route Scoring</span>
+            <span>Junction Risk</span>
+            <span>Gradient Analysis</span>
+            <span>HGV Checks</span>
+          </div>
+        </div>
+        <div class="ai-module" data-module="predict">
+          <div class="aim-icon">📊</div>
+          <div class="aim-name">Apex Predict</div>
+          <div class="aim-role">Predictive Analytics AI</div>
+          <div class="aim-desc">Predicts late deliveries before dispatch, future congestion windows, route failure risk, depot overload, driver fatigue at arrival, and weather disruption probability.</div>
+          <div class="aim-metrics">
+            <span>Late Delivery Risk</span>
+            <span>Congestion Windows</span>
+            <span>Depot Overload</span>
+            <span>Fatigue Risk</span>
+          </div>
+        </div>
+        <div class="ai-module" data-module="compliance">
+          <div class="aim-icon">⚖️</div>
+          <div class="aim-name">Apex Compliance</div>
+          <div class="aim-role">Regulatory AI</div>
+          <div class="aim-desc">Automated EU working time directive enforcement. 4h30 continuous driving alerts, break logging, daily/weekly hours tracking, compliance audit trail generation.</div>
+          <div class="aim-metrics">
+            <span>EU WTD Enforcement</span>
+            <span>Break Logging</span>
+            <span>Audit Trails</span>
+            <span>Hours Tracking</span>
+          </div>
+        </div>
+        <div class="ai-module" data-module="efficiency">
+          <div class="aim-icon">⚡</div>
+          <div class="aim-name">Apex Efficiency</div>
+          <div class="aim-role">Operational Intelligence</div>
+          <div class="aim-desc">Fuel consumption estimation per vehicle class and load. Cost modelling against live diesel price. Route comparison savings, fleet efficiency scoring, maintenance cost prediction.</div>
+          <div class="aim-metrics">
+            <span>Fuel Modelling</span>
+            <span>Cost Analysis</span>
+            <span>Route Savings</span>
+            <span>Fleet Scoring</span>
+          </div>
+        </div>
+        <div class="ai-module dispatch-engine" data-module="dispatch">
+          <div class="aim-icon">🎯</div>
+          <div class="aim-name">Dispatch Orchestrator</div>
+          <div class="aim-role">AI Assignment Engine</div>
+          <div class="aim-desc">Scores all available drivers per task using location proximity, hours remaining, vehicle compatibility, safety record, and historical performance. Presents top-3 suggestions — dispatcher always has final say.</div>
+          <div class="aim-metrics">
+            <span>Driver Scoring</span>
+            <span>ETA Calculation</span>
+            <span>Override Logging</span>
+            <span>Job Execution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live AI Decision Feed -->
+    <div class="ai-feed-section">
+      <div class="ai-feed-header">
+        <div class="feed-title">
+          <span class="live-dot"></span>
+          LIVE AI DECISION FEED
+        </div>
+        <div class="feed-counter">Processing <span id="aiDecisionCount">0</span> decisions</div>
+      </div>
+      <div class="ai-feed" id="aiFeed"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ ARCHITECTURE -->
+<section class="architecture" id="architecture">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">SYSTEM DESIGN</div>
+      <h2>Technical Architecture</h2>
+      <p>A multi-layer, event-driven architecture built for reliability, modularity, and horizontal scale.</p>
+    </div>
+
+    <div class="arch-diagram">
+      <div class="arch-layer arch-layer-top">
+        <div class="arch-layer-label">PRESENTATION LAYER</div>
+        <div class="arch-boxes">
+          <div class="arch-box">
+            <div class="ab-icon">🖥</div>
+            <div class="ab-name">Control OS</div>
+            <div class="ab-tech">Next.js 14 / App Router</div>
+          </div>
+          <div class="arch-box">
+            <div class="ab-icon">🚛</div>
+            <div class="ab-name">Fleet Control OS</div>
+            <div class="ab-tech">React + Vite PWA</div>
+          </div>
+          <div class="arch-box">
+            <div class="ab-icon">📱</div>
+            <div class="ab-name">Driver PWA</div>
+            <div class="ab-tech">React + Service Worker</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <div class="arch-arrow"></div>
+        <div class="arch-arrow-label">Supabase Realtime · BroadcastChannel · REST API</div>
+      </div>
+
+      <div class="arch-layer arch-layer-mid">
+        <div class="arch-layer-label">INTELLIGENCE LAYER</div>
+        <div class="arch-boxes">
+          <div class="arch-box ai-box">
+            <div class="ab-icon">🧠</div>
+            <div class="ab-name">AI Orchestrator</div>
+            <div class="ab-tech">Master Decision Layer</div>
+          </div>
+          <div class="arch-box ai-box">
+            <div class="ab-icon">🎯</div>
+            <div class="ab-name">Dispatch Engine</div>
+            <div class="ab-tech">Rules + Scoring + Routing</div>
+          </div>
+          <div class="arch-box ai-box">
+            <div class="ab-icon">📊</div>
+            <div class="ab-name">Prediction Engine</div>
+            <div class="ab-tech">Heuristic Rule Engine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <div class="arch-arrow"></div>
+        <div class="arch-arrow-label">PostgreSQL Row-Level Security · Realtime Subscriptions</div>
+      </div>
+
+      <div class="arch-layer arch-layer-data">
+        <div class="arch-layer-label">DATA LAYER</div>
+        <div class="arch-boxes">
+          <div class="arch-box data-box">
+            <div class="ab-icon">🗄</div>
+            <div class="ab-name">Supabase</div>
+            <div class="ab-tech">PostgreSQL + Auth + Storage</div>
+          </div>
+          <div class="arch-box data-box">
+            <div class="ab-icon">📡</div>
+            <div class="ab-name">Telemetry Pipeline</div>
+            <div class="ab-tech">Batch API + Realtime Channels</div>
+          </div>
+          <div class="arch-box data-box">
+            <div class="ab-icon">🔗</div>
+            <div class="ab-name">Federation Layer</div>
+            <div class="ab-tech">Pairing Codes + Tenant Registry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-stack-grid">
+      <div class="ts-category">
+        <div class="ts-cat-label">Frontend</div>
+        <div class="ts-items">
+          <span class="ts-item">Next.js 14</span>
+          <span class="ts-item">React 18</span>
+          <span class="ts-item">TypeScript</span>
+          <span class="ts-item">Tailwind CSS</span>
+          <span class="ts-item">Zustand</span>
+          <span class="ts-item">Vite</span>
+        </div>
+      </div>
+      <div class="ts-category">
+        <div class="ts-cat-label">Maps & Navigation</div>
+        <div class="ts-items">
+          <span class="ts-item">Leaflet.js</span>
+          <span class="ts-item">OSRM Engine</span>
+          <span class="ts-item">GraphHopper</span>
+          <span class="ts-item">OpenStreetMap</span>
+          <span class="ts-item">Route Memory</span>
+        </div>
+      </div>
+      <div class="ts-category">
+        <div class="ts-cat-label">Backend & Data</div>
+        <div class="ts-items">
+          <span class="ts-item">Supabase</span>
+          <span class="ts-item">PostgreSQL</span>
+          <span class="ts-item">Row-Level Security</span>
+          <span class="ts-item">Realtime</span>
+          <span class="ts-item">Edge Functions</span>
+        </div>
+      </div>
+      <div class="ts-category">
+        <div class="ts-cat-label">AI & Intelligence</div>
+        <div class="ts-items">
+          <span class="ts-item">OpenAI</span>
+          <span class="ts-item">OpenRouter</span>
+          <span class="ts-item">Ollama</span>
+          <span class="ts-item">Groq</span>
+          <span class="ts-item">Local Inference</span>
+          <span class="ts-item">Hybrid Routing</span>
+        </div>
+      </div>
+      <div class="ts-category">
+        <div class="ts-cat-label">PWA & Mobile</div>
+        <div class="ts-items">
+          <span class="ts-item">Service Worker</span>
+          <span class="ts-item">BroadcastChannel</span>
+          <span class="ts-item">DeviceMotion API</span>
+          <span class="ts-item">Web Speech API</span>
+          <span class="ts-item">Geolocation API</span>
+        </div>
+      </div>
+      <div class="ts-category">
+        <div class="ts-cat-label">Infrastructure</div>
+        <div class="ts-items">
+          <span class="ts-item">Vercel</span>
+          <span class="ts-item">GitHub Actions</span>
+          <span class="ts-item">Docker Ready</span>
+          <span class="ts-item">Multi-tenant</span>
+          <span class="ts-item">Federation API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ WORKFLOW -->
+<section class="workflow" id="workflow">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">OPERATIONAL FLOW</div>
+      <h2>End-to-End Workflow</h2>
+      <p>From command issuance to driver execution — a complete operational intelligence pipeline.</p>
+    </div>
+    <div class="workflow-flow">
+      <div class="wf-step">
+        <div class="wf-num">01</div>
+        <div class="wf-icon">🖥</div>
+        <div class="wf-title">Task Created</div>
+        <div class="wf-desc">Operator creates task in Control OS with priority, location, and requirements. Propagates instantly via Supabase realtime to Fleet OS.</div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-num">02</div>
+        <div class="wf-icon">🎯</div>
+        <div class="wf-title">AI Scoring</div>
+        <div class="wf-desc">Dispatch Orchestrator scores all available drivers using proximity, hours remaining, vehicle class, safety record. Returns top-3 ranked suggestions.</div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-num">03</div>
+        <div class="wf-icon">✅</div>
+        <div class="wf-title">Dispatcher Confirms</div>
+        <div class="wf-desc">Dispatcher reviews AI suggestions with full scoring breakdown. Confirms or overrides — override is logged to audit trail. Assignment writes to Supabase.</div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-num">04</div>
+        <div class="wf-icon">📱</div>
+        <div class="wf-title">Driver Notified</div>
+        <div class="wf-desc">Job arrives in Driver PWA instantly. Driver accepts, PWA loads optimised route via OSRM. RouteMind AI analyses route safety and provides pre-drive briefing.</div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-num">05</div>
+        <div class="wf-icon">🛡</div>
+        <div class="wf-title">Live Monitoring</div>
+        <div class="wf-desc">Sentinel AI monitors driving in real-time. Fleet receives GPS telemetry every 5 seconds. Harsh events, fatigue signals, and compliance violations auto-escalate.</div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">
+        <div class="wf-num">06</div>
+        <div class="wf-icon">📊</div>
+        <div class="wf-title">Analytics & Learning</div>
+        <div class="wf-desc">Route outcomes feed the learning layer. Driver profiles, route memory, and fleet patterns update — improving future dispatch scores and predictions automatically.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECURITY -->
+<section class="security" id="security">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">ENTERPRISE SECURITY</div>
+      <h2>Security &amp; Compliance Architecture</h2>
+    </div>
+    <div class="security-grid">
+      <div class="sec-card">
+        <div class="sec-icon">🔐</div>
+        <h4>Row-Level Security</h4>
+        <p>PostgreSQL RLS policies enforce per-tenant data isolation. Fleet operators can only access their own data. No cross-tenant data leakage possible at the database layer.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-icon">🔑</div>
+        <h4>Federation Pairing</h4>
+        <p>Fleet OS instances register via cryptographic pairing codes (APEX-XXXXXXXX-XXXX-FC). One-hour expiry, 5-attempt lockout, audit trail on every pairing event.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-icon">👤</div>
+        <h4>Role-Based Access</h4>
+        <p>Admin, Dispatcher, and Driver roles with strict permission boundaries. Dispatchers cannot access governance. Drivers access only their own job and telemetry data.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-icon">📋</div>
+        <h4>Immutable Audit Trail</h4>
+        <p>Every dispatch decision, override, system event, and AI recommendation is logged to an append-only audit table. Full compliance reporting for regulatory requirements.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-icon">📡</div>
+        <h4>Encrypted Telemetry</h4>
+        <p>Driver GPS telemetry transmitted over TLS. Location data stored with configurable retention policies. GDPR-compliant data handling with driver consent management.</p>
+      </div>
+      <div class="sec-card">
+        <div class="sec-icon">⚖️</div>
+        <h4>EU WTD Compliance</h4>
+        <p>Automated enforcement of EU Working Time Directive. 4h30 continuous driving limits, mandatory break enforcement, weekly hours monitoring, automatic compliance reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ MODULAR -->
+<section class="modular" id="modular">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">DEPLOYMENT VERTICALS</div>
+      <h2>Modular Ecosystem Scaling</h2>
+      <p>AP3X deploys across any operational domain requiring intelligent fleet and workforce orchestration.</p>
+    </div>
+    <div class="vertical-grid">
+      <div class="vertical-card" data-color="cyan">
+        <div class="vc-icon">🚚</div>
+        <div class="vc-name">Transport & Logistics</div>
+        <div class="vc-desc">Multi-depot fleet management, long-haul compliance, freight tracking</div>
+      </div>
+      <div class="vertical-card" data-color="blue">
+        <div class="vc-icon">🚑</div>
+        <div class="vc-name">Emergency Response</div>
+        <div class="vc-desc">Priority dispatch, incident command, real-time resource allocation</div>
+      </div>
+      <div class="vertical-card" data-color="purple">
+        <div class="vc-icon">🔧</div>
+        <div class="vc-name">Field Service</div>
+        <div class="vc-desc">Engineer dispatch, SLA monitoring, job completion tracking</div>
+      </div>
+      <div class="vertical-card" data-color="green">
+        <div class="vc-icon">⚡</div>
+        <div class="vc-name">Utilities Operations</div>
+        <div class="vc-desc">Maintenance scheduling, route compliance, mobile workforce</div>
+      </div>
+      <div class="vertical-card" data-color="orange">
+        <div class="vc-icon">🏙</div>
+        <div class="vc-name">Smart City Infrastructure</div>
+        <div class="vc-desc">Municipal fleet management, public transport operations</div>
+      </div>
+      <div class="vertical-card" data-color="red">
+        <div class="vc-icon">🏭</div>
+        <div class="vc-name">Industrial Operations</div>
+        <div class="vc-desc">On-site vehicle management, safety compliance, shift coordination</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ ROADMAP -->
+<section class="roadmap" id="roadmap">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">FUTURE VISION</div>
+      <h2>Product Roadmap</h2>
+    </div>
+    <div class="roadmap-timeline">
+      <div class="rm-item rm-current">
+        <div class="rm-phase">CURRENT</div>
+        <div class="rm-title">Core Ecosystem v1</div>
+        <div class="rm-items">
+          <span>✅ Control OS + Fleet OS + Driver PWA</span>
+          <span>✅ AI Orchestration Layer (5 modules)</span>
+          <span>✅ Federation Pairing System</span>
+          <span>✅ EU WTD Compliance Engine</span>
+          <span>✅ Real-time Telemetry Pipeline</span>
+        </div>
+      </div>
+      <div class="rm-connector"></div>
+      <div class="rm-item">
+        <div class="rm-phase">Q3 2025</div>
+        <div class="rm-title">Advanced Intelligence</div>
+        <div class="rm-items">
+          <span>🔄 Apex Vision — dashcam AI analysis</span>
+          <span>🔄 Predictive maintenance intelligence</span>
+          <span>🔄 Advanced anomaly detection</span>
+          <span>🔄 Multi-region fleet federation</span>
+        </div>
+      </div>
+      <div class="rm-connector"></div>
+      <div class="rm-item">
+        <div class="rm-phase">Q4 2025</div>
+        <div class="rm-title">Autonomous Operations</div>
+        <div class="rm-items">
+          <span>🚀 AI-assisted auto-dispatching</span>
+          <span>🚀 Autonomous route re-optimisation</span>
+          <span>🚀 Smart city API integrations</span>
+          <span>🚀 Advanced analytics platform</span>
+        </div>
+      </div>
+      <div class="rm-connector"></div>
+      <div class="rm-item">
+        <div class="rm-phase">2026</div>
+        <div class="rm-title">Ecosystem Scale</div>
+        <div class="rm-items">
+          <span>🌐 Global multi-region deployment</span>
+          <span>🌐 Autonomous fleet intelligence</span>
+          <span>🌐 White-label SaaS platform</span>
+          <span>🌐 Open API ecosystem</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ ENTERPRISE -->
+<section class="enterprise" id="enterprise">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">INVESTOR & ENTERPRISE</div>
+      <h2>Commercial Value Proposition</h2>
+    </div>
+    <div class="enterprise-grid">
+      <div class="ent-card ent-saas">
+        <div class="ent-icon">☁️</div>
+        <h4>SaaS Architecture</h4>
+        <p>Multi-tenant, subscription-based platform. Starter, Growth, and Enterprise tiers. Per-fleet monthly licensing with usage-based AI compute pricing.</p>
+        <div class="ent-metric">3 Pricing Tiers</div>
+      </div>
+      <div class="ent-card ent-scale">
+        <div class="ent-icon">📈</div>
+        <h4>Horizontal Scalability</h4>
+        <p>Federation architecture allows unlimited fleet nodes. Each Control OS instance can manage hundreds of Fleet OS deployments simultaneously via the pairing system.</p>
+        <div class="ent-metric">∞ Fleet Nodes</div>
+      </div>
+      <div class="ent-card ent-efficiency">
+        <div class="ent-icon">⚡</div>
+        <h4>Operational Efficiency</h4>
+        <p>AI dispatch reduces assignment time from minutes to seconds. Route optimisation cuts fuel costs by 12-18%. Predictive maintenance reduces breakdown incidents by up to 40%.</p>
+        <div class="ent-metric">~15% Cost Reduction</div>
+      </div>
+      <div class="ent-card ent-compliance">
+        <div class="ent-icon">⚖️</div>
+        <h4>Compliance Automation</h4>
+        <p>Automated EU WTD compliance eliminates manual log-keeping. Audit trails satisfy regulatory requirements. Reduces compliance risk exposure and associated fines.</p>
+        <div class="ent-metric">100% Audit Coverage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-hex large">⬡</span>
+        <div>
+          <div class="footer-logo">AP3X INTELLIGENCE</div>
+          <div class="footer-tagline">Next-Generation AI Operational Intelligence</div>
+        </div>
+      </div>
+      <div class="footer-systems">
+        <div class="fs-item" onclick="openModal('controlOS')">AP3X Control OS →</div>
+        <div class="fs-item" onclick="openModal('fleetOS')">AP3X Fleet Control OS →</div>
+        <div class="fs-item" onclick="openModal('driverPWA')">AP3X Driver PWA →</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>AP3X Intelligent AI Ecosystem — Enterprise Technology Showcase</span>
+      <span class="footer-status"><span class="live-dot small"></span>All Systems Operational</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════ MODALS -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" id="modalContainer" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
